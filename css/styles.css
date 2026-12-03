@@ -734,10 +734,11 @@ body.con-portal { overflow: hidden; overscroll-behavior: none; }
 
 
 /* ===========================================================
-   10. CIERRE Y CRÉDITO DE JX COMPANY
+   10. CIERRE Y CRÉDITO DE JX ENTERPRISE
    El crédito usa el formato EXACTO del estándar de JX Enterprise
-   (no cambiar clases, textos ni tamaños). El dorado se oscureció el
-   13/10/2026 a pedido de JX para que se lea: 4,8–6,8:1 (antes 1,5–2,2:1).
+   (no cambiar clases, textos ni tamaños). Desde el 03/12/2026: enlace a
+   la web de JX, dorado JX FIJO (#E8C86A → #C9A84C, igual en todas sus
+   webs), maletín y brillo (ver "CRÉDITO JX: ENLACE, MALETÍN Y BRILLO").
    =========================================================== */
 .cierre {
   position: relative; isolation: isolate; overflow: hidden;
@@ -762,14 +763,87 @@ body.con-portal { overflow: hidden; overscroll-behavior: none; }
   font-family: var(--f-texto);
   margin: 0;
 }
-.footer-dev-jx,
-.footer-dev-co {
-  background: linear-gradient(180deg, var(--oro-oscuro), #6E531F);   /* dorado oscuro de la paleta → un tono más hondo */
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.footer-dev-txt { color: #111; }   /* pie claro → casi negro */
+
+/* --- CRÉDITO JX: ENLACE, MALETÍN Y BRILLO (estándar JX, 03/12/2026) ---
+   Qué hace: "JX Enterprise" + maletín son un solo enlace a la web de JX,
+   en el dorado JX fijo. Cada 10 s pasa un brillo dos veces (5 s cada una):
+     · Ida (0–2 s): entra por la DERECHA, ilumina el maletín (que se mece a
+       la izquierda, pico ≈ 0,45 s) y cruza las letras hasta salir por la
+       izquierda (≈ 1,8 s). Pausa hasta los 5 s.
+     · Vuelta (5–6,8 s): entra por la IZQUIERDA, cruza las letras (≈ 5,2–6,5 s)
+       y al final ilumina el maletín, que se mece a la derecha (pico ≈ 6,5 s).
+   SOLO se mueve el maletín; a las letras solo las cruza el brillo (una sola
+   franja para "JX Enterprise": es un único <span>). Los tiempos están medidos
+   para el ancho de este texto (maletín ≈ 1,09 anchos del texto desde su borde
+   izquierdo): si cambia el texto o el tamaño, revisar la sincronía.
+   Pie claro → el destello es un dorado muy claro (#FFF4D2), no blanco.
+   Hover/foco: ciclo de 4 s (cambia la duración de todo a la vez: sigue en
+   sincronía). "Reducir movimiento": quieto. js/credito.js pausa todo con
+   .footer-dev-link--pausa mientras el pie no se ve. */
+.footer-dev-link {
+  display: inline-block;
+  white-space: nowrap;                 /* "JX Enterprise" + maletín nunca se separan; si no cabe, baja entero */
+  padding: 16px 14px; margin: -16px -14px;   /* área de toque ≈ 44 px sin mover el diseño */
+  text-decoration: none;
+  border-radius: 6px;
 }
-.footer-dev-txt { color: #111; }
+.footer-dev-link:focus-visible { outline: 1.5px solid #C9A84C; outline-offset: -13px; }   /* contorno dorado fino, pegado a la firma */
+.footer-dev-oro {                     /* letras doradas + brillo (el resplandor va en .footer-dev-marca:
+                                         Chromium borra el texto si se anima filter sobre background-clip: text) */
+  background-color: #D8B85B;           /* respaldo si no hay background-clip: text */
+  background-image:
+    linear-gradient(110deg, transparent 44%, rgba(255, 244, 210, .95) 50%, transparent 56%),   /* el brillo */
+    linear-gradient(180deg, #E8C86A, #C9A84C);                                                   /* dorado JX */
+  background-size: 300% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 2.5% 0, 0 0;   /* reposo: brillo fuera del texto, a la derecha */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.footer-dev-marca { display: inline-block; }   /* lleva el resplandor (filter) */
+.footer-dev-maletin {
+  display: inline-block;
+  width: 1.15em; height: 1.15em;
+  margin-left: .3em;
+  vertical-align: -.2em;
+  transform-origin: 50% 12%;           /* cuelga del asa */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-dev-oro     { animation: jx-brillo 10s linear infinite; }
+  .footer-dev-marca   { animation: jx-resplandor 10s ease-in-out infinite; }
+  .footer-dev-maletin { animation: jx-maletin 10s linear infinite; }
+  .footer-dev-link:hover :is(.footer-dev-oro, .footer-dev-marca, .footer-dev-maletin),
+  .footer-dev-link:focus-visible :is(.footer-dev-oro, .footer-dev-marca, .footer-dev-maletin) { animation-duration: 4s; }
+  .footer-dev-link--pausa :is(.footer-dev-oro, .footer-dev-marca, .footer-dev-maletin) { animation-play-state: paused; }
+}
+/* Posición del brillo: 2,5% = fuera a la derecha (pasado el maletín); 92,5% = fuera a la izquierda */
+@keyframes jx-brillo {
+  0%        { background-position: 2.5% 0, 0 0; }
+  20%, 50%  { background-position: 92.5% 0, 0 0; }
+  68%, 100% { background-position: 2.5% 0, 0 0; }
+}
+/* Resplandor dorado muy suave alrededor de las letras mientras las cruza el brillo */
+@keyframes jx-resplandor {
+  0%, 2%, 19.5%, 51%, 66.5%, 100% { filter: drop-shadow(0 0 0 rgba(232, 200, 106, 0)); }
+  5%, 16%, 54%, 63%               { filter: drop-shadow(0 0 3px rgba(232, 200, 106, .6)); }
+}
+/* Maletín: se ilumina y se mece como péndulo hacia donde va el brillo
+   (18° → rebote 7° → vaivén 2,5° → quieto), en menos de 1 s */
+@keyframes jx-maletin {
+  0%, 1.5%   { transform: rotate(0); filter: brightness(1) drop-shadow(0 0 0 rgba(232, 200, 106, 0)); }
+  4%         { filter: brightness(1.3) drop-shadow(0 0 3px rgba(232, 200, 106, .9)); }
+  4.5%       { transform: rotate(18deg); }
+  7%         { transform: rotate(-7deg); filter: brightness(1) drop-shadow(0 0 0 rgba(232, 200, 106, 0)); }
+  9%         { transform: rotate(2.5deg); }
+  11%, 62%   { transform: rotate(0); filter: brightness(1) drop-shadow(0 0 0 rgba(232, 200, 106, 0)); }
+  64.4%      { filter: brightness(1.3) drop-shadow(0 0 3px rgba(232, 200, 106, .9)); }
+  64.8%      { transform: rotate(-18deg); }
+  67.3%      { transform: rotate(7deg); filter: brightness(1) drop-shadow(0 0 0 rgba(232, 200, 106, 0)); }
+  69.3%      { transform: rotate(-2.5deg); }
+  71.3%, 100% { transform: rotate(0); filter: brightness(1) drop-shadow(0 0 0 rgba(232, 200, 106, 0)); }
+}
 
 
 /* ===========================================================
