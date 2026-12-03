@@ -4,7 +4,7 @@ Invitación digital para los XV años de **Oriana Sofía** (domingo 1 de noviemb
 Se envía por WhatsApp como un enlace: el invitado abre un sobre lila con sello de cera, suena la canción que eligió la familia,
 ve la información del día, el punto de encuentro con mapa y confirma su asistencia por WhatsApp.
 
-Encargo de Moisés Escalante. Diseño y desarrollo: **JX Enterprise**.
+Encargo de Moisés Escalante. Diseño y desarrollo: **[JX Enterprise](https://jx-enterprise.pages.dev/)**.
 
 ---
 
@@ -64,6 +64,7 @@ invitacion-xv-oriana-sofia/
 ├── js/arranque.js              ← activa el sobre antes de pintar (evita parpadeos)
 ├── js/script.js                ← sobre, música, invitado, cuenta regresiva, mapa y confirmación
 ├── js/generador.js             ← lógica del generador de enlaces
+├── js/credito.js               ← pausa el brillo del crédito JX mientras el pie no se ve (las 3 páginas)
 ├── img/                        ← 8 fotos del carrusel, acuarelas, textura e imagen de vista previa (WebP) + íconos
 ├── fonts/                      ← Pinyon Script y Cormorant Garamond (licencia OFL incluida)
 ├── functions/musica/[[ruta]].js ← sirve la música por partes (Range) para que suene bien en iPhone
@@ -154,6 +155,9 @@ La invitación lleva fotos de Oriana (también de bebé), su nombre y la direcci
 ## Créditos y licencias
 
 - Diseño, ilustraciones en acuarela, corona y sello: creados para este proyecto por JX Enterprise.
+- Crédito al pie de las 3 páginas (invitación, generador y 404): "Diseño y desarrollo: JX Enterprise", con enlace a
+  https://jx-enterprise.pages.dev/ (pestaña nueva), maletín y brillo dorado animado (estándar JX). Quieto si el
+  celular tiene "reducir movimiento".
 - Fotos de Oriana: enviadas por la familia.
 - Música: *Lavender's Blue* (canción de *La Cenicienta*), versión en piano de Riyandi Kusuma, elegida por la familia.
   El derecho de uso corre por cuenta de la familia.
@@ -171,4 +175,4 @@ La invitación lleva fotos de Oriana (también de bebé), su nombre y la direcci
 
 ---
 
-Diseño y desarrollo: **JX Enterprise**
+Diseño y desarrollo: **[JX Enterprise](https://jx-enterprise.pages.dev/)**

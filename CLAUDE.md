@@ -3,11 +3,11 @@
 ## Qué es
 Invitación digital (una sola página) para los XV años de **Oriana Sofía**, domingo 1 de noviembre de 2026,
 Cartagena. Encargo de **Moisés Escalante** (cliente de JX, tienda Presencia). La empresa de JX ahora se llama
-**JX Enterprise** (antes JX Company; cambio del 13/10/2026). Se comparte por WhatsApp con
+**JX Enterprise** (nombre nuevo desde el 13/10/2026; web: `https://jx-enterprise.pages.dev/`). Se comparte por WhatsApp con
 enlaces personalizados por invitado. Hosting: Cloudflare Pages (cuenta de JX), dirección **confirmada**
 `https://mis-xv-de-oriana-sofia.pages.dev/` (proyecto de Cloudflare `mis-xv-de-oriana-sofia`).
 
-Estado (13/10/2026, 4:57 a. m., hora de Colombia): versión 1.4 publicada: **canción nueva completa** (*Lavender's Blue*
+Estado (03/12/2026): versión 1.5 publicada: crédito JX con enlace, maletín y brillo (ver punto 17). Antes, v1.4: **canción nueva completa** (*Lavender's Blue*
 en piano, 2:32, en bucle), **fotos en orden de bebé a grande** y **pin exacto del punto de encuentro** (el enlace de
 Google Maps que mandó la familia), más una revisión completa de la web. Lo que queda está en "Pendiente", abajo.
 
@@ -126,7 +126,7 @@ Google Maps que mandó la familia), más una revisión completa de la web. Lo qu
       `.guardar__titulo` de `--oro-oscuro` (4,3:1 sobre la mancha) a `--tinta-suave` (5,2:1), colores de la paleta.
     - **Medio — zoom grande** (≤260 px, p. ej. zoom 200 %): `@media (max-width: 260px)` con títulos script de 2rem,
       reloj en 2×2, "SEMIFORMAL" más pequeño y el botón "Ver mapa aquí" que puede partirse. De 280 px en adelante no cambia nada.
-    - Bajos: botón de música que tapaba "Company" en ≤320 px (`.cierre` con más espacio abajo en ≤380 px); "SEGUNDOS"
+    - Bajos: botón de música que tapaba el final del crédito de JX en ≤320 px (`.cierre` con más espacio abajo en ≤380 px); "SEGUNDOS"
       fuera de su casilla en 280 px (`@media (max-width: 300px)`); lista del generador que partía los nombres letra por
       letra en ≤380 px (Copiar/Quitar debajo); enlace de respaldo "¿No se abrió? Toca aquí." de 22 px y partido en dos
       (ahora 44 px, una línea); "7:00&nbsp;a.&nbsp;m.", "TR&nbsp;44 calle&nbsp;26D12" y "de&nbsp;2026" sin cortes; el día del
@@ -168,11 +168,38 @@ Google Maps que mandó la familia), más una revisión completa de la web. Lo qu
     - Sin regresiones: los 12 perfiles de celular OK.
 
 16. **Crédito "JX Enterprise"** (13/10/2026, 4:57 a. m.): JX pidió que el crédito se vea más y que diga **JX Enterprise** (así se
-    llama ahora la empresa; antes "JX Company"). En `index.html`, `generador.html` y `404.html` el texto pasa a
+    llama ahora la empresa; el nombre anterior ya no aparece en ningún archivo). En `index.html`, `generador.html` y `404.html` el texto pasa a
     "Diseño y desarrollo: JX Enterprise" (mismas clases `.footer-dev-*`); el degradado dorado pasa de `#E8C86A → #C9A84C`
     (1,5–2,2:1) a `var(--oro-oscuro) → #6E531F` (4,8–6,8:1). Cabe en una línea de 280 a 1440 px, no lo tapa el botón de
     música y no hay desborde. También se cambió el nombre en los comentarios de cabecera, el `PRODID` del `.ics` y el
     README.
+
+### Hecho el 03/12/2026 — versión 1.5: crédito JX con enlace, maletín y brillo
+17. **Crédito "JX Enterprise" con el estándar nuevo de JX** (mismo resultado que en otra web de JX, hecho con el código
+    de esta). En las 3 páginas (`index.html`, `generador.html`, `404.html`):
+    - "Diseño y desarrollo:" es texto normal (`.footer-dev-txt`, casi negro `#111`: el pie es claro). "JX Enterprise" +
+      un **maletín** SVG son UN enlace (`a.footer-dev-link`) a `https://jx-enterprise.pages.dev/`, `target="_blank"`,
+      `rel="noopener noreferrer"`, `title="Visita la web de JX Enterprise"`. El maletín lleva `aria-hidden`.
+    - **Dorado JX fijo** `#E8C86A → #C9A84C` (vertical) en letras y maletín, por pedido expreso de JX (es el sello de
+      todas sus webs). Reemplaza al dorado oscuro del punto 16. ⚠ Sobre el papel claro se lee poco (≈ 1,6:1); si JX
+      quiere más contraste habría que acordar algo (p. ej. un contorno fino) sin cambiar el dorado.
+    - **Animación** (CSS puro, ciclo de 10 s): brillo inclinado (dorado muy claro `rgba(255,244,210,.95)`, no blanco:
+      el pie es claro) que en la ida (0–2 s) entra por la derecha, ilumina el maletín (que se mece a la izquierda,
+      18° → −7° → 2,5° → quieto, desde el asa) y cruza "JX Enterprise" (una sola franja: un único `<span>`); en la
+      vuelta (5–6,8 s) cruza las letras hacia la derecha y al final mece el maletín a la derecha (≈ 6,45 s). Resplandor
+      dorado suave en las letras mientras las cruza. Hover/foco: ciclo de 4 s (en sincronía) y contorno dorado fino.
+      "Reducir movimiento": quieto. Tiempos medidos con el maletín a ≈ 1,11 anchos del texto.
+    - Estructura: `.footer-dev-marca` (lleva el resplandor con `filter`) > `.footer-dev-oro` (dorado + brillo con
+      `background-clip: text`). Separados a propósito: **Chromium borra el texto si se anima `filter` en el mismo
+      elemento que tiene `background-clip: text`** (comprobado).
+    - `js/credito.js` (nuevo, `defer`, en las 3 páginas: no había un JS común; la 404 no tenía ninguno): un
+      IntersectionObserver pone `.footer-dev-link--pausa` (pausa brillo y maletín a la vez) mientras el pie no se ve.
+      Sin ese archivo la animación funciona igual.
+    - Se borraron `.footer-dev-jx` y `.footer-dev-co` (ya no se usan). Sin GA4 en esta web: no hay evento `visita_jx`.
+      No hay versión `?v=` en CSS/JS (`_headers` los sirve con `no-cache`).
+    - Probado en Chromium congelando la animación (0,3–7,5 s): maletín iluminado e inclinado a la izquierda a los
+      0,45 s, letras entre 0,6 y 1,8 s, "Enterprise" a los 6,2 s, maletín a la derecha a los 6,4 s, pausas sin brillo.
+      Una línea y desborde 0 de 280 a 1440 px en las 3 páginas; no lo tapa el botón de música; consola limpia.
 
 ### Pendiente (en este orden)
 1. **Que JX escuche la canción en el celular** (volumen y que se repita bien). No se puede escuchar desde aquí.
@@ -265,7 +292,7 @@ archivos de prueba (punto 18 de la auditoría).
 6. Código de vestuario (`#vestuario`).
 7. Lluvia de sobres (`#regalo`).
 8. Confirmación por WhatsApp (`#confirmar`).
-9. Cierre + crédito JX Enterprise (`footer.cierre`).
+9. Cierre + crédito JX Enterprise con enlace, maletín y brillo (`footer.cierre`, `js/credito.js`).
 10. Visor de fotos a pantalla completa (`<dialog id="visor">`), cerrado hasta que tocan una foto.
 11. Botón flotante de música (`#boton-musica`) y `<audio id="audio-musica">`.
 

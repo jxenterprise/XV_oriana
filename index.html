@@ -57,6 +57,7 @@
        ANTES de pintar la página; sin JS la invitación se ve completa, sin sobre. -->
   <script src="js/arranque.js"></script>
   <script src="js/script.js" defer fetchpriority="high"></script>   <!-- prioridad alta: con datos lentos el sello funciona ~1 s antes -->
+  <script src="js/credito.js" defer></script>   <!-- pausa el brillo del crédito JX mientras el pie no se ve -->
 </head>
 <body>
 
@@ -562,8 +563,10 @@
        Qué es: despedida de Oriana y el crédito de JX Enterprise.
        Función: cerrar la invitación con cariño.
        Depende de: .cierre y .footer-dev en styles.css (crédito con el
-                   formato EXACTO del estándar de JX Enterprise; fondo claro
-                   → "Diseño y desarrollo:" en negro #111).
+                   formato EXACTO del estándar de JX Enterprise: enlace a su web,
+                   dorado JX fijo, maletín y brillo; fondo claro → "Diseño y
+                   desarrollo:" en negro #111) y js/credito.js (pausa el brillo
+                   mientras el pie no se ve).
        =========================================================== -->
   <footer class="cierre">
     <img class="cierre__ramo" src="img/ramo-acuarela-lila-esquina.webp" width="1008" height="792" alt="" aria-hidden="true" loading="lazy">
@@ -572,8 +575,7 @@
     <p class="firma firma--cierre">Con cariño, Oriana Sofía</p>
     <p class="footer-dev">
       <span class="footer-dev-txt">Diseño y desarrollo:</span>
-      <span class="footer-dev-jx">JX</span>
-      <span class="footer-dev-co">Enterprise</span>
+      <a class="footer-dev-link" href="https://jx-enterprise.pages.dev/" target="_blank" rel="noopener noreferrer" title="Visita la web de JX Enterprise"><span class="footer-dev-marca"><span class="footer-dev-oro">JX Enterprise</span></span><svg class="footer-dev-maletin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="g-jx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C86A"/><stop offset="1" stop-color="#C9A84C"/></linearGradient></defs><path fill="url(#g-jx)" fill-rule="evenodd" d="M9 2.5h6A1.5 1.5 0 0 1 16.5 4v2.5H21a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2h4.5V4A1.5 1.5 0 0 1 9 2.5Zm.5 2v2h5v-2h-5ZM1 12.4h8.8v1.3H1Zm13.2 0H23v1.3h-8.8Z"/></svg></a>
     </p>
   </footer>
 
